@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #define N 5
 
 // yol bulma fonksiyonu
@@ -25,7 +26,7 @@ int yolBul(int labirent[N][N], int cozum[N][N], int x, int y) {
     return 0;
 }
 
-int main() {
+int main(int argc, char *argv[]) {
     // 1 = yol, 0 = duvar
     int labirent[N][N] = {
         {1, 0, 1, 1, 1},
@@ -34,6 +35,17 @@ int main() {
         {0, 0, 1, 1, 1},
         {1, 1, 1, 0, 1}
     };
+
+    if (argc == 2 && strcmp(argv[1], "yol-yok") == 0) {
+        // Çıkış açık kalır, ancak iki komşusundan da ulaşılamaz.
+        labirent[N-2][N-1] = 0;
+        labirent[N-1][N-2] = 0;
+    } else if (argc == 2 && strcmp(argv[1], "kapali") == 0) {
+        labirent[N-1][N-1] = 0;
+    } else if (argc != 1) {
+        fprintf(stderr, "Kullanim: %s [yol-yok|kapali]\n", argv[0]);
+        return 1;
+    }
 
     int cozum[N][N] = {0};
 
@@ -69,11 +81,7 @@ int main() {
         printf("Cikis yolu bulunamadi.\n");
     }
 
-    /*
-        labirenti kendimiz oluşturduğumuz için her zaman çıkış yolu bulunucak ve aynı olucak
-    eğer random labbirent oluşturan bir kod yazsaydık o zaman hatalı bir labirentte 
-        ekrana cıkış yolu bulunamadı yazısını yazdırabilirdik
-    */
+
 
     return 0;
 
